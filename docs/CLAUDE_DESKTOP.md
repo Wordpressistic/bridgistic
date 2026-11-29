@@ -7,7 +7,7 @@ Connect Claude Desktop to your WordPress site through the local Bridgistic MCP s
 No terminal, no config files, no Node.js install (Claude Desktop ships its own runtime).
 
 1. Create a key in **WP Admin → Bridgistic → AI / MCP Connections** (the secret is shown once).
-2. Download **`bridgistic.mcpb`** from the [latest release](https://github.com/wordpressistic/bridgistic/releases/latest/download/bridgistic.mcpb) — or click the download button in the AI / MCP Connections wizard's Desktop Extension tab.
+2. Download **`bridgistic.mcpb`** from the [v1.5.11 release asset](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb) — or click the download button in the AI / MCP Connections wizard's Desktop Extension tab. The desktop bundle manifest reports v1.5.9.
 3. Double-click the file (or drag it into **Claude Desktop → Settings → Extensions**).
 4. Claude Desktop prompts for three values — paste them from the wizard:
    - **WordPress Site URL** (e.g. `https://example.com`)

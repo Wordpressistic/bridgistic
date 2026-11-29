@@ -203,7 +203,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php esc_html_e( 'One-click setup: download the extension, double-click it (Claude Desktop opens), then copy-paste these three values when prompted, one at a time. The secret is stored securely by Claude Desktop.', 'bridgistic' ); ?>
 				</p>
 				<div class="bridgistic-step-actions" style="margin-top:0">
-					<a class="bridgistic-button is-primary" href="https://github.com/wordpressistic/bridgistic/releases/latest/download/bridgistic.mcpb" target="_blank" rel="noopener noreferrer">
+					<a class="bridgistic-button is-primary" href="https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb" target="_blank" rel="noopener noreferrer">
 						<?php echo Page::icon( 'download', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						<?php esc_html_e( 'Download bridgistic.mcpb', 'bridgistic' ); ?>
 					</a>

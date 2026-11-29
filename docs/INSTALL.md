@@ -32,7 +32,7 @@ Full plugin guide: [WORDPRESS_SETUP.md](WORDPRESS_SETUP.md)
 
 **Option A — Claude Desktop one-click extension (no build, no terminal):**
 
-Download [`bridgistic.mcpb`](https://github.com/wordpressistic/bridgistic/releases/latest/download/bridgistic.mcpb), double-click it, paste the three values from Step 2 when Claude Desktop prompts, and skip straight to Step 5.
+Download [`bridgistic.mcpb`](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb), double-click it, paste the three values from Step 2 when Claude Desktop prompts, and skip straight to Step 5. The desktop bundle manifest reports v1.5.9.
 
 **Option B — Claude Code marketplace (no build needed):**
 

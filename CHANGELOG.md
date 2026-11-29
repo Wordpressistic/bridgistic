@@ -9,6 +9,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/) Â· Versioning: [SemVer
 
 ## [Unreleased]
 
+### Fixed
+
+- Point the Claude Desktop download to the release that contains the extension.
+
 ## [1.5.14] — 2026-11-12
 
 ### Fixed
