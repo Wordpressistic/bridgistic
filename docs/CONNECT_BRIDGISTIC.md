@@ -66,8 +66,8 @@ Before continuing, make sure:
 ### Step 3 — Install the extension in Claude Desktop
 
 1. Download
-   [`bridgistic.mcpb`](https://github.com/wordpressistic/bridgistic/releases/latest/download/bridgistic.mcpb)
-   (there's also a direct download button on the wizard's Step 4).
+   [`bridgistic.mcpb`](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb)
+   from the v1.5.11 release. The desktop bundle manifest reports v1.5.9. The wizard also links to this asset.
 2. Double-click the downloaded file. Claude Desktop opens and asks to install the extension.
 3. Claude Desktop then prompts for three values — paste in what you copied in Step 2:
    - **WordPress Site URL** — exactly as it appears in **WP Admin → Settings → General**
