@@ -56,7 +56,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<form method="post" action="<?php echo esc_url( (string) $data['action_url'] ); ?>" class="bridgistic-form">
 		<input type="hidden" name="action" value="bridgistic_license_activate" />
 		<?php wp_nonce_field( 'bridgistic_license_activate' ); ?>
-		<input type="text" name="license_key" class="bridgistic-input" placeholder="BRG-LTD-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" />
+		<input type="text" name="license_key" class="bridgistic-input" placeholder="<?php echo esc_attr__( 'Paste your license key', 'bridgistic' ); ?>" autocomplete="off" spellcheck="false" />
 		<div class="bridgistic-step-actions">
 			<button class="bridgistic-button is-primary"><?php echo esc_html( empty( $bridgistic_license['connected'] ) ? __( 'Activate license', 'bridgistic' ) : __( 'Change license', 'bridgistic' ) ); ?></button>
 		</div>
@@ -88,12 +88,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 			?>
 		</p>
 	<?php endif; ?>
-	<p class="bridgistic-help"><?php esc_html_e( 'No license yet? The Lifetime Deal is $49.99 one time at', 'bridgistic' ); ?> <a href="https://pay.bridgistic.app/" target="_blank" rel="noopener noreferrer">pay.bridgistic.app</a>.</p>
+	<?php if ( empty( $bridgistic_license['connected'] ) ) : ?>
+		<p class="bridgistic-help"><?php esc_html_e( 'No license yet? Choose a monthly or yearly Bridgistic Pro subscription.', 'bridgistic' ); ?> <a href="https://pay.bridgistic.app/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View subscriptions', 'bridgistic' ); ?></a>.</p>
+	<?php endif; ?>
 </section>
 
 <div class="bridgistic-callout is-info bridgistic-fade-in">
 	<?php echo Page::icon( 'info', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-	<p><?php esc_html_e( 'Everything else below ships with Bridgistic SaaS and is not part of the free local MCP version. Nothing on this page collects payment.', 'bridgistic' ); ?></p>
+	<p><?php esc_html_e( 'Features marked as coming soon are not included in the current Bridgistic Pro subscription. Payments are handled outside WordPress.', 'bridgistic' ); ?></p>
 </div>
 
 <div class="bridgistic-callout is-warning bridgistic-fade-in">

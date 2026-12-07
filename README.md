@@ -32,7 +32,7 @@ The project has four components. This repository carries the WordPress plugin �
 | --- | --- | --- |
 | **WordPress plugin** | The free bridge: REST API, keys and scopes, the Guard (dry run → approval → snapshot → execute), audit log, snapshots, playbooks, health check and setup wizard. | This repository — [`wordpress-plugin/bridgistic`](wordpress-plugin/bridgistic) and the [latest release](https://github.com/Wordpressistic/bridgistic/releases/latest) |
 | **MCP server** | A local stdio (or Streamable HTTP) MCP server with 54 tools. It signs every call to your site. Published on npm as `bridgistic-mcp-server`. | `npx bridgistic-mcp-server` · [npm](https://www.npmjs.com/package/bridgistic-mcp-server) |
-| **Claude integrations** | A one-click Claude Desktop extension (`bridgistic.mcpb`) and a Claude Code plugin marketplace. | [Latest release assets](https://github.com/Wordpressistic/bridgistic/releases/latest) · [Wordpressistic/bridgistic-claude-marketplace](https://github.com/Wordpressistic/bridgistic-claude-marketplace) |
+| **Claude integrations** | A one-click Claude Desktop extension (`bridgistic.mcpb`) and a Claude Code plugin marketplace. | [Claude Desktop bundle](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb) · [Wordpressistic/bridgistic-claude-marketplace](https://github.com/Wordpressistic/bridgistic-claude-marketplace) |
 | **Bridgistic Cloud** | A hosted OAuth 2.1 + PKCE relay at `mcp.bridgistic.app` for remote-only clients such as ChatGPT. **Public beta.** | [bridgistic.app](https://bridgistic.app) — connect from WP Admin → Bridgistic → Bridgistic Cloud |
 
 ## Features
@@ -66,7 +66,7 @@ All of the following is in the free, GPL-licensed plugin and MCP server.
 <details open>
 <summary><strong>Claude Desktop: one-click extension (no terminal, no Node.js)</strong></summary>
 
-1. Download `bridgistic.mcpb` from the [latest release](https://github.com/Wordpressistic/bridgistic/releases/latest).
+1. Download the pinned [`bridgistic.mcpb` asset](https://github.com/Wordpressistic/bridgistic/releases/download/v1.5.11/bridgistic.mcpb). It is attached to release v1.5.11 and its embedded Claude Desktop extension reports v1.5.9. The current WordPress plugin and Claude Code distribution have their own versions; do not use the WordPress latest-release link to find the desktop bundle.
 2. Double-click it. When Claude Desktop prompts you, enter your WordPress site URL, the Key ID and the Secret.
 3. Ask Claude: *"Run bridgistic_get_site_info"*.
 
@@ -77,7 +77,7 @@ Details: [docs/CLAUDE_DESKTOP.md](docs/CLAUDE_DESKTOP.md)
 <summary><strong>Claude Code: plugin marketplace</strong></summary>
 
 ```text
-/plugin marketplace add wordpressistic/bridgistic
+/plugin marketplace add Wordpressistic/bridgistic-claude-marketplace
 /plugin install bridgistic@bridgistic-marketplace
 ```
 
@@ -118,20 +118,20 @@ Ask your assistant to run `bridgistic_get_site_info`, then open **Bridgistic →
 
 ## Free and Pro
 
-The plugin download is free and open source, and the plugin never gates its bridge or security features behind a license. Bridgistic Pro is sold on [bridgistic.app](https://bridgistic.app), billed through Paddle (Merchant of Record).
+The open-source plugin includes the core bridge and its safety controls. New Bridgistic Pro purchases use **Stripe** through [Bridgistic checkout](https://pay.bridgistic.app/). For current offers and terms, use the [live pricing page](https://bridgistic.app/#pricing).
 
-| | Free | Pro: Lifetime Deal (welcome offer) | Pro: monthly / yearly |
-| --- | --- | --- | --- |
-| Price | $0 | **$49.99 one time.** Offered until 31 December 2026, 100 licenses only. | **$12 / month** or **$99 / year** |
-| Licenses · sites | — | 1 license · 1 site | 1 license · 3 sites |
-| Full local bridge: scoped keys, HMAC signing, approvals, snapshots, audit log, 54 MCP tools | ✅ | ✅ | ✅ |
-| Playbooks and schedules | ✅ (up to 3 active schedules) | ✅ | ✅ |
-| Bridgistic dashboard at `dashboard.bridgistic.app` | — | ✅ | ✅ |
-| Updates | GitHub releases | All future updates | While the plan is active |
-| Unlimited schedules, snapshots past 50, audit log export, skills marketplace, agency dashboard, team permissions | — | Included with a live license. Later app updates included | Included with a live license. Later app updates included |
-| White-label, Cloud Agent credits | — | Not included | Not included |
+| | Free | Pro: monthly / yearly |
+| --- | --- | --- |
+| Published price | $0 | **$12 / month** or **$99 / year** |
+| Pro license | Not required for the free plugin | 1 license · 3 sites |
+| Local MCP tools, scopes, approvals, snapshots and audit history | Included | Included |
+| Signed AI requests | 5,000 per site per UTC month | No monthly cap with an active license |
+| Active WordPress playbook schedules | Up to 3 | Unlimited with an active license |
+| Manual snapshots | Up to 50 | Free cap lifted with an active license |
+| Audit log | 90-day on-screen history | Same history, plus export with an active license |
+| Skills directory | Public catalog | Public catalog plus licensed Pro collection |
 
-Prices are in USD and taxes are calculated at checkout. Every purchase has a 7-day refund guarantee. The current offer and terms are on [bridgistic.app](https://bridgistic.app): [Terms](https://bridgistic.app/terms), [Privacy](https://bridgistic.app/privacy), [Refund policy](https://bridgistic.app/refund-policy), [How purchases work](https://bridgistic.app/how-purchases-work).
+Agency dashboard, team permissions, white-label, and Cloud Agent credits are not part of the current offer. A hosted dashboard sign-in, public demo, or listing does not by itself verify a paid entitlement. See the [feature guide](https://bridgistic.app/features), [terms](https://bridgistic.app/terms), [refund policy](https://bridgistic.app/refund-policy), and [purchase guide](https://bridgistic.app/how-purchases-work).
 
 ## Documentation
 

@@ -7,7 +7,7 @@ Two ways to connect Claude Code to WordPress through Bridgistic: the plugin mark
 Inside Claude Code:
 
 ```
-/plugin marketplace add wordpressistic/bridgistic
+/plugin marketplace add Wordpressistic/bridgistic-claude-marketplace
 /plugin install bridgistic@bridgistic-marketplace
 ```
 
@@ -27,13 +27,7 @@ To update later: `/plugin update bridgistic`. To remove: `/plugin uninstall brid
 
 ## Option B — manual MCP config
 
-If you prefer explicit configs, clone + build, then register the server.
-
-```bash
-git clone https://github.com/wordpressistic/bridgistic.git
-cd bridgistic
-npm install && npm run build
-```
+If you prefer explicit configs, use the published MCP package. The public WordPress plugin checkout is not the MCP source build workspace.
 
 **Per project** — create `.mcp.json` in your project root (never commit real values; prefer `${VAR}` expansion):
 
@@ -41,10 +35,8 @@ npm install && npm run build
 {
   "mcpServers": {
     "bridgistic": {
-      "command": "node",
-      "args": [
-        "/absolute/path/to/bridgistic/mcp-server/dist/index.js"
-      ],
+      "command": "npx",
+      "args": ["-y", "bridgistic-mcp-server"],
       "env": {
         "BRIDGISTIC_SITE_URL": "${BRIDGISTIC_SITE_URL}",
         "BRIDGISTIC_KEY_ID": "${BRIDGISTIC_KEY_ID}",
@@ -62,14 +54,14 @@ claude mcp add bridgistic \
   --env BRIDGISTIC_SITE_URL=https://example.com \
   --env BRIDGISTIC_KEY_ID=your_key_id \
   --env BRIDGISTIC_KEY_SECRET=your_key_secret \
-  -- node /absolute/path/to/bridgistic/mcp-server/dist/index.js
+  -- npx -y bridgistic-mcp-server
 ```
 
 The **Bridgistic → AI / MCP Connections** page generates both forms with your real values.
 
 ## Multiple sites
 
-Set `BRIDGISTIC_CONNECTIONS=/absolute/path/to/connections.json` (format in `mcp-server/connections.example.json`). Claude targets sites by alias via the `site` tool parameter; `bridgistic_list_sites` shows what's configured.
+Set `BRIDGISTIC_CONNECTIONS=/absolute/path/to/connections.json` (see [the example registry](../plugins/bridgistic/package/connections.example.json)). Claude targets sites by alias via the `site` tool parameter; `bridgistic_list_sites` shows what's configured.
 
 ## Working safely with Claude Code
 

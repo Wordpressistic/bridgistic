@@ -52,6 +52,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check distribution alignment
+        run: node --test tests/distribution/alignment.test.mjs
+
       - name: Build the plugin package
         run: node scripts/build-package.js
 

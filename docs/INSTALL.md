@@ -37,7 +37,7 @@ Download [`bridgistic.mcpb`](https://github.com/Wordpressistic/bridgistic/releas
 **Option B — Claude Code marketplace (no build needed):**
 
 ```
-/plugin marketplace add wordpressistic/bridgistic
+/plugin marketplace add Wordpressistic/bridgistic-claude-marketplace
 /plugin install bridgistic@bridgistic-marketplace
 ```
 
