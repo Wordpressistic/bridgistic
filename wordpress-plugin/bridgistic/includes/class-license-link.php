@@ -38,8 +38,8 @@ final class LicenseLink {
 	public const OPTION       = 'bridgistic_license_link';
 	public const UUID_OPTION  = 'wpistic_installation_uuid';
 	/**
-	 * Bridgistic keys are issued by the Bridgistic console (Paddle purchases
-	 * land there), so that is the default activation endpoint. The WPistic
+	 * Bridgistic keys are issued by the Bridgistic console, so that is the
+	 * default activation endpoint. Current paid subscriptions use Stripe. The WPistic
 	 * ecosystem server speaks the identical contract — point BRIDGISTIC_LICENSE_API
 	 * at https://api.wpistic.com/api/v1/licenses when a deployment is aliased there.
 	 */
