@@ -77,7 +77,7 @@ Details: [docs/CLAUDE_DESKTOP.md](docs/CLAUDE_DESKTOP.md)
 <summary><strong>Claude Code: plugin marketplace</strong></summary>
 
 ```text
-/plugin marketplace add wordpressistic/bridgistic
+/plugin marketplace add Wordpressistic/bridgistic-claude-marketplace
 /plugin install bridgistic@bridgistic-marketplace
 ```
 
