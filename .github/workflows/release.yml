@@ -42,10 +42,14 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.2"
+          extensions: pdo_sqlite, sqlite3, mbstring, sodium, zip
           coverage: none
 
       - name: PHP lint
         run: find wordpress-plugin/bridgistic -name "*.php" -print0 | xargs -0 -n1 php -l >/dev/null
+
+      - name: PHP regression suite
+        run: php wordpress-plugin/bridgistic/tests/run-all.php
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -61,11 +65,23 @@ jobs:
       - name: Build the release bundle
         run: node scripts/build-release.js
 
-      - name: Attach the plugin zip to the release
+      - name: Prepare exact public WordPress artifacts
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          cd "dist/release-v${VERSION}"
+          sha256sum bridgistic-wordpress-plugin.zip "RELEASE_NOTES_v${VERSION}.md" "TEST_REPORT_v${VERSION}.md" "SECURITY_CHECKLIST_v${VERSION}.md" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Attach the verified WordPress artifacts
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/release-*/bridgistic-wordpress-plugin.zip
+            dist/release-*/RELEASE_NOTES_v*.md
+            dist/release-*/TEST_REPORT_v*.md
+            dist/release-*/SECURITY_CHECKLIST_v*.md
+            dist/release-*/SHA256SUMS.txt
           fail_on_unmatched_files: true
           generate_release_notes: true
