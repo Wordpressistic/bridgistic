@@ -13,7 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) Â· Versioning: [SemVer
 
 - Point the Claude Desktop download to the release that contains the extension.
 
-## [1.5.16]
+## [1.6.0]
 
 ### Fixed
 
