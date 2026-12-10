@@ -37,3 +37,13 @@ test('current purchase promotion is subscription-only without disabling issued l
     assert.doesNotMatch(docs, /Paddle|\$49\.99/);
   }
 });
+
+test('WordPress release versions agree without changing independent Claude package versions', () => {
+  const base = 'wordpress-plugin/bridgistic';
+  const version = /^\s*\* Version:\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$/m.exec(read(`${base}/bridgistic.php`))?.[1];
+  assert.ok(version, 'WordPress plugin header has an explicit version');
+  assert.equal(/^Stable tag:\s*(\S+)/m.exec(read(`${base}/readme.txt`))?.[1], version);
+  assert.equal(manifest(`${base}/composer.json`).version, version);
+  assert.equal(/define\( 'BRIDGISTIC_VERSION', '(\d+\.\d+\.\d+)' \)/.exec(read(`${base}/tests/bootstrap.php`))?.[1], version);
+  assert.ok(read(`release/RELEASE_NOTES_v${version}.md`).includes(version));
+});

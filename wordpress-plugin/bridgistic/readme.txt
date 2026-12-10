@@ -4,7 +4,7 @@ Tags: mcp, ai, claude, chatgpt, automation
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5.15
+Stable tag: 1.5.16
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ The plugin makes no outbound requests on its own. It contacts the external servi
 The local MCP server and the Claude Desktop extension run on your own computer and talk directly to your site.
 
 == Changelog ==
+
+= 1.5.16 =
+* Fixed: The Premium page shows only current monthly and yearly subscription options. Existing license keys remain supported.
 
 = 1.5.15 =
 * Fixed: the hosted dashboard memory scan and URL import actions now have matching authenticated REST routes on the WordPress site.

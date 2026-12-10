@@ -13,6 +13,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) Â· Versioning: [SemVer
 
 - Point the Claude Desktop download to the release that contains the extension.
 
+## [1.5.16]
+
+### Fixed
+
+- Update the WordPress Premium page: advertise only the current monthly or annual subscription, not the paused lifetime offer.
+- Keep existing license activation and validation available, including for previously issued lifetime licenses.
+- Align Claude Code installation links with the official marketplace; this does not change Claude Code, Claude Desktop, or MCP runtime versions.
+
 ## [1.5.14] — 2026-11-12
 
 ### Fixed
