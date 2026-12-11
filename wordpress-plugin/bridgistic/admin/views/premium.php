@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <header class="bridgistic-page-head bridgistic-fade-in">
 	<h1><?php esc_html_e( 'Premium Features', 'bridgistic' ); ?></h1>
-	<p><?php esc_html_e( 'The free version is the complete local bridge: connect any AI, keys, scopes, approvals, logs, snapshots, playbooks and limited scheduling, with 5,000 AI requests per month. A live Bridgistic Pro license ($12/month or $99/year) removes the monthly cap and opens unlimited schedules, snapshots past 50 and audit export on this site.', 'bridgistic' ); ?></p>
+	<p><?php esc_html_e( 'The free version is the complete local bridge: connect any AI, keys, scopes, approvals, logs, snapshots, playbooks and limited scheduling, with 5,000 AI requests per month. A live Bridgistic Pro monthly license ($12/month) removes the monthly cap and opens unlimited schedules, snapshots past 50 and audit export on this site.', 'bridgistic' ); ?></p>
 </header>
 
 <?php if ( 'activated' === $data['notice'] ) : ?>
@@ -89,7 +89,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</p>
 	<?php endif; ?>
 	<?php if ( empty( $bridgistic_license['connected'] ) ) : ?>
-		<p class="bridgistic-help"><?php esc_html_e( 'No license yet? Choose a monthly or yearly Bridgistic Pro subscription.', 'bridgistic' ); ?> <a href="https://pay.bridgistic.app/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View subscriptions', 'bridgistic' ); ?></a>.</p>
+		<p class="bridgistic-help"><?php esc_html_e( 'New Bridgistic Pro subscriptions are monthly ($12/month). Existing yearly and lifetime licenses keep their current terms and entitlements.', 'bridgistic' ); ?> <a href="https://pay.bridgistic.app/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View subscriptions', 'bridgistic' ); ?></a>.</p>
 	<?php endif; ?>
 </section>
 

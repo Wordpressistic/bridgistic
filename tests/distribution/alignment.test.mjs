@@ -25,7 +25,9 @@ test('install docs use the dedicated Claude Code marketplace', () => {
 
 test('current purchase promotion is subscription-only without disabling issued licenses', () => {
   const premium = read('wordpress-plugin/bridgistic/admin/views/premium.php');
-  assert.match(premium, /monthly or yearly Bridgistic Pro subscription/);
+  assert.match(premium, /New Bridgistic Pro subscriptions are monthly \(\$12\/month\)/);
+  assert.doesNotMatch(premium, /yearly Bridgistic Pro subscription|\$99\/year/);
+  assert.match(premium, /Existing yearly and lifetime licenses keep their current terms and entitlements/);
   assert.match(premium, /https:\/\/pay\.bridgistic\.app\//);
   assert.doesNotMatch(premium, /Lifetime Deal|BRG-LTD-XXXX|Paddle/i);
   assert.match(premium, /bridgistic_license_activate/);

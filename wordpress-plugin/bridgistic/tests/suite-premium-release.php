@@ -62,7 +62,9 @@ $premium_prior_cron    = $GLOBALS['__cron'] ?? array();
 try {
 	delete_option( LicenseLink::OPTION );
 	$free_view = $premium_render();
-	check( str_contains( $free_view, 'monthly or yearly Bridgistic Pro subscription' ), 'unlicensed Premium view offers monthly or yearly Pro' );
+	check( str_contains( $free_view, 'New Bridgistic Pro subscriptions are monthly ($12/month)' ), 'unlicensed Premium view presents monthly-only new subscriptions' );
+	check( ! str_contains( $free_view, '$99/year' ) && ! str_contains( $free_view, 'yearly Bridgistic Pro subscription' ), 'unlicensed Premium view does not advertise yearly acquisition' );
+	check( str_contains( $free_view, 'Existing yearly and lifetime licenses keep their current terms and entitlements.' ), 'Premium view preserves existing yearly and lifetime plan terms' );
 	check( str_contains( $free_view, 'href="https://pay.bridgistic.app/"' ), 'unlicensed Premium routes to the public subscription page' );
 	check( str_contains( $free_view, 'bridgistic_license_activate' ), 'unlicensed Premium still offers activation for issued keys' );
 	check( 0 === preg_match( '/lifetime deal|appsumo|49\.99|paddle/i', $free_view ), 'unlicensed Premium renders no lifetime purchase promotion' );
