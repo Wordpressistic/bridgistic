@@ -113,12 +113,11 @@ final class PlanLimits {
 		return new WP_Error(
 			'bridgistic_free_limit_reached',
 			sprintf(
-				/* translators: 1: monthly limit, 2: reset date, 3: monthly price, 4: yearly price, 5: upgrade URL. */
-				__( 'This site has used all %1$s AI requests included in the Bridgistic Free plan this month. The allowance resets on %2$s (UTC). To keep working now, upgrade to Bridgistic Pro ($%3$d/month or $%4$d/year) at %5$s and activate the license in WP Admin → Bridgistic → Premium Features. Pro has no monthly request cap.', 'bridgistic' ),
+				/* translators: 1: monthly limit, 2: reset date, 3: monthly price, 4: upgrade URL. */
+				__( 'This site has used all %1$s AI requests included in the Bridgistic Free plan this month. The allowance resets on %2$s (UTC). To keep working now, upgrade to Bridgistic Pro ($%3$d/month) at %4$s and activate the license in WP Admin → Bridgistic → Premium Features. Pro has no monthly request cap.', 'bridgistic' ),
 				number_format( $limit ),
 				gmdate( 'F j, Y', $reset ),
 				self::PRO_MONTHLY_USD,
-				self::PRO_YEARLY_USD,
 				self::UPGRADE_URL
 			),
 			array(
@@ -131,7 +130,6 @@ final class PlanLimits {
 				'upgrade_url' => self::UPGRADE_URL,
 				'pro_prices'  => array(
 					'monthly_usd' => self::PRO_MONTHLY_USD,
-					'yearly_usd'  => self::PRO_YEARLY_USD,
 				),
 			)
 		);

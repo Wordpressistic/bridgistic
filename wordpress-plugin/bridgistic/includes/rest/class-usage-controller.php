@@ -68,7 +68,7 @@ final class UsageController extends Controller {
 		);
 		if ( ! $snap['is_pro'] ) {
 			$out['upgrade_url'] = \Bridgistic\PlanLimits::UPGRADE_URL;
-			$out['pro_price']   = sprintf( '$%d/month or $%d/year', \Bridgistic\PlanLimits::PRO_MONTHLY_USD, \Bridgistic\PlanLimits::PRO_YEARLY_USD );
+			$out['pro_price']   = sprintf( '$%d/month', \Bridgistic\PlanLimits::PRO_MONTHLY_USD );
 		}
 		return $out;
 	}

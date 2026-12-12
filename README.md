@@ -118,11 +118,11 @@ Ask your assistant to run `bridgistic_get_site_info`, then open **Bridgistic →
 
 ## Free and Pro
 
-The open-source plugin includes the core bridge and its safety controls. New Bridgistic Pro purchases use **Stripe** through [Bridgistic checkout](https://pay.bridgistic.app/). For current offers and terms, use the [live pricing page](https://bridgistic.app/#pricing).
+The open-source plugin includes the core bridge and its safety controls. New Bridgistic Pro purchases use **Stripe** through [Bridgistic checkout](https://pay.bridgistic.app/). Existing yearly and lifetime licenses keep their current terms and entitlements. For current offers and terms, use the [live pricing page](https://bridgistic.app/#pricing).
 
-| | Free | Pro: monthly / yearly |
+| | Free | Pro: monthly (new subscriptions) |
 | --- | --- | --- |
-| Published price | $0 | **$12 / month** or **$99 / year** |
+| Published price | $0 | **$12 / month** |
 | Pro license | Not required for the free plugin | 1 license · 3 sites |
 | Local MCP tools, scopes, approvals, snapshots and audit history | Included | Included |
 | Signed AI requests | 5,000 per site per UTC month | No monthly cap with an active license |
