@@ -16,7 +16,7 @@ This repository distributes the WordPress plugin. The hosted app, Cloud relay, C
    (cd dist/release-vX.Y.Z && sha256sum -c SHA256SUMS.txt)
    ```
 
-4. Install and activate the candidate ZIP on disposable WordPress and WooCommerce fixtures. Verify the plugin header, site routes, and relevant customer behavior end to end. In particular, the unlicensed Premium page must show only monthly/yearly subscription choices, while an issued lifetime fixture can still activate and validate offline. Don't use a live charge, customer license, or production site to validate a release.
+4. Install and activate the candidate ZIP on disposable WordPress and WooCommerce fixtures. Verify the plugin header, site routes, and relevant customer behavior end to end. In particular, the unlicensed Premium page must show only the monthly subscription for new buyers, while an issued lifetime fixture can still activate and validate offline. Don't use a live charge, customer license, or production site to validate a release.
 
 ## Publish only after approval
 

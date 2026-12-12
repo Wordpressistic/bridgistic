@@ -78,11 +78,12 @@ check_equals( 'bridgistic_free_limit_reached', is_wp_error( $err ) ? $err->get_e
 check_equals( 402, is_wp_error( $err ) ? $err->get_status() : 0, 'block is HTTP 402 Payment Required' );
 $msg = is_wp_error( $err ) ? $err->get_error_message() : '';
 check( false !== strpos( $msg, 'https://pay.bridgistic.app/' ), 'AI-client message links to pay.bridgistic.app' );
-check( false !== strpos( $msg, '$12/month' ) && false !== strpos( $msg, '$99/year' ), 'AI-client message states the Pro prices' );
+check( false !== strpos( $msg, '$12/month' ) && false === strpos( $msg, '$99/year' ), 'free-plan AI-client message promotes only monthly Pro' );
 check( false !== strpos( $msg, '5,000' ), 'AI-client message states the free allowance' );
 check_equals( 5000, PlanLimits::used_this_month(), 'blocked requests are not counted' );
 $data = is_wp_error( $err ) ? (array) $err->get_error_data() : array();
 check_equals( 0, (int) ( $data['remaining'] ?? -1 ), 'error data reports nothing remaining' );
+check_equals( array( 'monthly_usd' => 12 ), $data['pro_prices'] ?? array(), 'free limit checkout metadata exposes only the monthly offer' );
 check_equals( 'https://pay.bridgistic.app/', (string) ( $data['upgrade_url'] ?? '' ), 'error data carries the upgrade URL' );
 
 check( true === PlanLimits::check_and_count( $dsh, '/bridgistic/v1/site' ), 'dashboard keeps working after the free limit' );

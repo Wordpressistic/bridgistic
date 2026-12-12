@@ -78,8 +78,8 @@ final class UpgradeNotice {
 			/* translators: 1: used, 2: monthly limit, 3: reset date. */
 			$headline = sprintf( __( 'Bridgistic Free: %1$s of %2$s AI requests used this month. The allowance resets on %3$s.', 'bridgistic' ), $used, $limit, $reset );
 		}
-		/* translators: 1: monthly price, 2: yearly price. */
-		$pitch = sprintf( __( 'Bridgistic Pro removes the monthly cap and unlocks unlimited scheduled playbooks, snapshots past the free 50 and audit log export, for $%1$d/month or $%2$d/year.', 'bridgistic' ), PlanLimits::PRO_MONTHLY_USD, PlanLimits::PRO_YEARLY_USD );
+		/* translators: %d: monthly price. */
+		$pitch = sprintf( __( 'Bridgistic Pro removes the monthly cap and unlocks unlimited scheduled playbooks, snapshots past the free 50 and audit log export, for $%d/month.', 'bridgistic' ), PlanLimits::PRO_MONTHLY_USD );
 		?>
 		<div class="notice <?php echo esc_attr( $class ); ?> is-dismissible bridgistic-upgrade-notice" data-nonce="<?php echo esc_attr( $nonce ); ?>" style="border-left-color:#C6A15B;padding:12px 14px">
 			<p style="margin:0 0 6px;font-size:14px"><strong>Bridgistic</strong> · <?php echo esc_html( $headline ); ?></p>
