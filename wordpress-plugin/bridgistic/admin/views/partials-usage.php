@@ -78,7 +78,7 @@ $bridgistic_unl   = __( 'Unlimited', 'bridgistic' );
 		<div class="bu-bar <?php echo esc_attr( $bridgistic_bar ); ?>" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( (string) $bridgistic_pct ); ?>" aria-label="<?php esc_attr_e( 'Free allowance used', 'bridgistic' ); ?>"><i style="width:<?php echo esc_attr( (string) $bridgistic_pct ); ?>%"></i></div>
 		<p class="bridgistic-help"><?php esc_html_e( 'Every signed request from an AI client (local MCP, Claude Desktop extension or Bridgistic Cloud) and every scheduled run counts. The allowance is shared by all keys on this site and resets on the 1st of each month (UTC). The Bridgistic dashboard and the usage lookup do not count.', 'bridgistic' ); ?></p>
 		<p style="margin:10px 0 0">
-			<a class="bridgistic-button is-primary" href="<?php echo esc_url( PlanLimits::UPGRADE_URL ); ?>" target="_blank" rel="noopener"><?php /* translators: 1: monthly price, 2: yearly price. */ echo esc_html( sprintf( __( 'Upgrade to Pro · $%1$d/month or $%2$d/year', 'bridgistic' ), PlanLimits::PRO_MONTHLY_USD, PlanLimits::PRO_YEARLY_USD ) ); ?></a>
+			<a class="bridgistic-button is-primary" href="<?php echo esc_url( PlanLimits::UPGRADE_URL ); ?>" target="_blank" rel="noopener"><?php /* translators: %d: monthly price. */ echo esc_html( sprintf( __( 'Upgrade to Pro · $%d/month', 'bridgistic' ), PlanLimits::PRO_MONTHLY_USD ) ); ?></a>
 			<a class="bridgistic-button is-ghost" href="<?php echo esc_url( admin_url( 'admin.php?page=bridgistic-premium' ) ); ?>"><?php esc_html_e( 'Enter a license key', 'bridgistic' ); ?></a>
 		</p>
 	<?php endif; ?>

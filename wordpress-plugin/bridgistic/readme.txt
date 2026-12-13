@@ -39,7 +39,7 @@ The free plugin is the full local bridge with these limits:
 * Up to 50 manual snapshots kept from WP Admin.
 * On-screen audit log (90 days); no audit log export.
 
-Bridgistic Pro ($12/month or $99/year, https://pay.bridgistic.app) removes the monthly request cap and the schedule and snapshot caps, and adds audit log export. When the free allowance is used up, AI clients receive a clear message with the upgrade link and the reset date, and administrators see a notice in WP Admin.
+New Bridgistic Pro subscriptions are $12/month through Stripe (https://pay.bridgistic.app). Existing yearly and lifetime licenses keep their current terms and entitlements. An active Pro license removes the monthly request cap and the schedule and snapshot caps, and adds audit log export. When the free allowance is used up, AI clients receive a clear message with the upgrade link and the reset date, and administrators see a notice in WP Admin.
 
 = Part of the WordPressistic Galaxy =
 

@@ -49,3 +49,27 @@ test('WordPress release versions agree without changing independent Claude packa
   assert.equal(/define\( 'BRIDGISTIC_VERSION', '(\d+\.\d+\.\d+)' \)/.exec(read(`${base}/tests/bootstrap.php`))?.[1], version);
   assert.ok(read(`release/RELEASE_NOTES_v${version}.md`).includes(version));
 });
+
+test('all shipped acquisition copy promotes monthly only without losing issued-license billing', () => {
+  const base = 'wordpress-plugin/bridgistic';
+  const readme = read(`${base}/readme.txt`).split('== Changelog ==')[0];
+  assert.match(readme, /\$12\/month through Stripe/);
+  assert.doesNotMatch(readme, /\$99\/year/);
+  assert.match(read('README.md'), /Pro: monthly \(new subscriptions\)/);
+  assert.doesNotMatch(read('README.md'), /\$99\s*\/\s*year/);
+  for (const path of [
+    'admin/class-bridgistic-upgrade-notice.php',
+    'admin/views/partials-usage.php',
+    'includes/rest/class-usage-controller.php',
+  ]) {
+    const copy = read(`${base}/${path}`);
+    assert.match(copy, /PRO_MONTHLY_USD/);
+    assert.doesNotMatch(copy, /PRO_YEARLY_USD|\/month or /, path);
+  }
+  const plan = read(`${base}/includes/class-plan-limits.php`);
+  const offer = plan.split('public static function limit_error')[1].split('public static function pro_billing')[0];
+  assert.doesNotMatch(offer, /PRO_YEARLY_USD|yearly_usd|\/month or /);
+  assert.match(plan, /'yearly' === \$plan/);
+  assert.match(plan, /self::PRO_YEARLY_USD/);
+  assert.match(plan, /'lifetime' === \$plan/);
+});
