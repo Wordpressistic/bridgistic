@@ -125,7 +125,7 @@ The open-source plugin includes the core bridge and its safety controls. New Bri
 | Published price | $0 | **$12 / month** |
 | Pro license | Not required for the free plugin | 1 license · 3 sites |
 | Local MCP tools, scopes, approvals, snapshots and audit history | Included | Included |
-| Signed AI requests | 5,000 per site per UTC month | No monthly cap with an active license |
+| Signed AI requests | 1,000 per site per UTC month | Subscription Pro has no monthly cap. AppSumo uses the purchased license allowance. |
 | Active WordPress playbook schedules | Up to 3 | Unlimited with an active license |
 | Manual snapshots | Up to 50 | Free cap lifted with an active license |
 | Audit log | 90-day on-screen history | Same history, plus export with an active license |

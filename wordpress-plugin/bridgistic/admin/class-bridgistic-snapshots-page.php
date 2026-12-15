@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace Bridgistic\Admin;
 
 use Bridgistic\Snapshot;
+use Bridgistic\PlanLimits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -22,11 +23,11 @@ final class SnapshotsPage extends Page {
 	}
 
 	protected function data(): array {
-		$snaps = Snapshot::list_recent( Actions::SNAPSHOT_LIMIT );
+		$snaps = Snapshot::list_recent( 250 );
 		return array(
 			'snapshots' => $snaps,
-			'count'     => count( $snaps ),
-			'limit'     => Actions::SNAPSHOT_LIMIT,
+			'count'     => Snapshot::manual_count(),
+			'limit'     => PlanLimits::manual_snapshot_cap(),
 		);
 	}
 }

@@ -43,7 +43,7 @@ final class LicenseLink {
 	 * ecosystem server speaks the identical contract — point BRIDGISTIC_LICENSE_API
 	 * at https://api.wpistic.com/api/v1/licenses when a deployment is aliased there.
 	 */
-	public const DEFAULT_API  = 'https://admin.bridgistic.app/api/v1/licenses';
+	public const DEFAULT_API  = 'https://dashboard.bridgistic.app/api/v1/licenses';
 
 	/** Daily re-validation: keeps the status fresh and re-pushes the dashboard key (1.5.10). */
 	public const CRON_HOOK = 'bridgistic_license_validate';
@@ -393,6 +393,18 @@ final class LicenseLink {
 		update_option( self::OPTION, $s, false );
 	}
 
+	/** Ask the license service to read or spend a shared AppSumo request. */
+	public static function workspace_usage( string $operation ) {
+		$state = self::state();
+		if ( empty( $state['activation_token'] ) ) {
+			return new \WP_Error( 'bridgistic_license_inactive', __( 'Activate the license in Bridgistic first.', 'bridgistic' ), array( 'status' => 403 ) );
+		}
+		return self::post( '/usage', array(
+			'activation_token' => (string) $state['activation_token'],
+			'operation'        => $operation,
+		) );
+	}
+
 	/** @return array<string,mixed>|\WP_Error */
 	private static function post( string $path, array $body, array $headers = array() ) {
 		$res = wp_remote_post(
@@ -410,6 +422,13 @@ final class LicenseLink {
 		$code = (int) wp_remote_retrieve_response_code( $res );
 		$json = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 		if ( $code < 200 || $code >= 300 || ! is_array( $json ) ) {
+			if ( '/usage' === $path && 402 === $code ) {
+				return new \WP_Error(
+					'bridgistic_appsumo_limit_reached',
+					__( 'This AppSumo license has used its shared monthly request allowance. Check the reset date in the Bridgistic dashboard.', 'bridgistic' ),
+					array( 'status' => 402 )
+				);
+			}
 			$msg = is_array( $json ) && isset( $json['error']['message'] ) ? (string) $json['error']['message'] : 'The license server refused the request.';
 			$status = in_array( $code, array( 400, 401, 403, 404, 409, 429 ), true ) ? $code : 502;
 			$server = is_array( $json ) && isset( $json['error']['code'] ) && is_string( $json['error']['code'] ) ? substr( $json['error']['code'], 0, 64 ) : '';

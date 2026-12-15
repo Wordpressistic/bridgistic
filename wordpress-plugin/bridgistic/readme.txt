@@ -4,7 +4,7 @@ Tags: mcp, ai, claude, chatgpt, automation
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,10 +34,10 @@ Every request is HMAC-signed and tied to a least-privilege key. Destructive acti
 
 The free plugin is the full local bridge with these limits:
 
-* 5,000 AI requests per month for the whole site (every signed request from an AI client, plus scheduled runs). The allowance resets on the 1st of each month (UTC). The Bridgistic dashboard and the usage lookup do not count.
+* 1,000 AI requests per month for the whole site (every signed request from an AI client, plus scheduled runs). The allowance resets on the 1st of each month (UTC). The Bridgistic dashboard and the usage lookup do not count.
 * Up to 3 active scheduled playbooks.
-* Up to 50 manual snapshots kept from WP Admin.
-* On-screen audit log (90 days); no audit log export.
+* Up to 20 stored manual snapshots per site through WordPress admin or MCP. Automatic safety snapshots are separate.
+* On-screen audit log (30 days); no audit log export.
 
 New Bridgistic Pro subscriptions are $12/month through Stripe (https://pay.bridgistic.app). Existing yearly and lifetime licenses keep their current terms and entitlements. An active Pro license removes the monthly request cap and the schedule and snapshot caps, and adds audit log export. When the free allowance is used up, AI clients receive a clear message with the upgrade link and the reset date, and administrators see a notice in WP Admin.
 
@@ -74,13 +74,16 @@ Only inside a single quarantined sandbox directory under uploads, with direct we
 
 The plugin makes no outbound requests on its own. It contacts the external services below only when a site administrator or a connected key uses the related feature.
 
-* **Bridgistic license server** (`https://admin.bridgistic.app/api/v1/licenses`). This is used when a license is activated or deactivated (from WP Admin, or by a key with the `license:manage` scope), once a day while a license is active (a background validate that also sends this site's dashboard pairing key so the account dashboard can reach the site), and once when the plugin is deleted (to release the license seat). Nothing is sent while no license is activated. The request contains the license key (on activation only; it is never stored), the site domain, site and home URLs, the WordPress environment type, an installation ID, and the plugin, WordPress and PHP versions; validate requests also carry the activation token and the dashboard pairing key. A deployment can be aliased to the WPistic ecosystem server (`https://api.wpistic.com/api/v1/licenses`) with the `BRIDGISTIC_LICENSE_API` constant or the `bridgistic_license_api` filter. Terms: https://bridgistic.app/terms. Privacy: https://bridgistic.app/privacy.
+* **Bridgistic license server** (`https://dashboard.bridgistic.app/api/v1/licenses`). This is used when a license is activated or deactivated (from WP Admin, or by a key with the `license:manage` scope), once a day while a license is active (a background validate that also sends this site's dashboard pairing key so the account dashboard can reach the site), and once when the plugin is deleted (to release the license seat). Nothing is sent while no license is activated. The request contains the license key (on activation only; it is never stored), the site domain, site and home URLs, the WordPress environment type, an installation ID, and the plugin, WordPress and PHP versions; validate requests also carry the activation token and the dashboard pairing key. A deployment can be aliased to the WPistic ecosystem server (`https://api.wpistic.com/api/v1/licenses`) with the `BRIDGISTIC_LICENSE_API` constant or the `bridgistic_license_api` filter. Terms: https://bridgistic.app/terms. Privacy: https://bridgistic.app/privacy.
 * **Bridgistic Cloud** (`https://mcp.bridgistic.app`). This is used only when an administrator connects a remote MCP client through **Bridgistic â†’ Bridgistic Cloud** and approves the consent screen. The relay then calls this site's Bridgistic REST API with a scoped key, and every call goes through the same scopes, approvals and audit log as a local connection. Terms: https://bridgistic.app/terms. Privacy: https://bridgistic.app/privacy.
 * **Bridgistic dashboard** (`https://dashboard.bridgistic.app`). The plugin sends no data to the dashboard. It only allows that origin to call the `bridgistic/v1` REST namespace from a browser with a signed key (CORS). The origin list can be changed with the `bridgistic_dashboard_origins` filter.
 
 The local MCP server and the Claude Desktop extension run on your own computer and talk directly to your site.
 
 == Changelog ==
+
+= 1.6.1 =
+* Free sites include 1,000 AI requests per UTC calendar month. AppSumo licenses use a shared workspace request allowance. The free plugin keeps 30 days of audit history and up to 20 manual snapshots. Paid plans keep 90 days. AppSumo Solo, Studio and Agency include 50, 100 and 200 manual snapshots per installation.
 
 = 1.6.0 =
 * Fixed: The Premium page shows only current monthly and yearly subscription options. Existing license keys remain supported.

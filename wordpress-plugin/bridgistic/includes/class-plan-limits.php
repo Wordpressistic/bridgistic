@@ -33,6 +33,8 @@ final class PlanLimits {
 	/** Usage-table key that holds the site-wide monthly counter. */
 	public const SITE_KEY = '_site';
 
+	public const FREE_MANUAL_SNAPSHOTS = 20;
+
 	/** Where a visitor buys Pro. */
 	public const UPGRADE_URL = 'https://pay.bridgistic.app/';
 
@@ -49,7 +51,7 @@ final class PlanLimits {
 	/** Monthly AI requests included in the free plugin (filterable). */
 	public static function free_monthly_requests(): int {
 		$tiers   = Usage::tiers();
-		$default = (int) ( $tiers['free']['quota'] ?? 5000 );
+		$default = (int) ( $tiers['free']['quota'] ?? 1000 );
 		$value   = (int) apply_filters( 'bridgistic_free_monthly_requests', $default );
 		return max( 1, $value );
 	}
@@ -96,12 +98,20 @@ final class PlanLimits {
 			return true;
 		}
 		$bucket = self::month_bucket();
-		if ( ! self::is_pro() ) {
-			$limit = self::free_monthly_requests();
-			$used  = Usage::get( self::SITE_KEY, $bucket, 'req' );
-			if ( $used >= $limit ) {
-				return self::limit_error( $limit, $used );
+		$pro = self::is_pro();
+		if ( $pro && true === ( LicenseLink::status()['entitlements']['bridgistic.appsumo_meter'] ?? false ) ) {
+			$meter = LicenseLink::workspace_usage( 'consume' );
+			if ( is_wp_error( $meter ) ) {
+				return $meter;
 			}
+		}
+		if ( ! $pro ) {
+			$limit = self::free_monthly_requests();
+			$spent = Usage::try_site_request( self::SITE_KEY, $bucket, $limit );
+			if ( null === $spent ) {
+				return new WP_Error( 'bridgistic_meter_unavailable', __( 'The request meter is temporarily unavailable.', 'bridgistic' ), array( 'status' => 503 ) );
+			}
+			return $spent ? true : self::limit_error( $limit, $limit );
 		}
 		Usage::incr( self::SITE_KEY, $bucket, 'req' );
 		return true;
@@ -213,9 +223,9 @@ final class PlanLimits {
 			'resets_at'          => $reset,
 			'schedules_active'   => class_exists( Scheduler::class ) ? self::safe_int( array( Scheduler::class, 'enabled_count' ) ) : 0,
 			'schedules_limit'    => $pro ? 0 : ( class_exists( Scheduler::class ) ? Scheduler::FREE_MAX_ACTIVE : 3 ),
-			'snapshots_limit'    => $pro ? 0 : self::free_snapshot_cap(),
+			'snapshots_limit'    => self::manual_snapshot_cap(),
 			'audit_export'       => $pro,
-			'audit_days'         => 90,
+			'audit_days'         => self::audit_days(),
 			'upgrade_url'        => self::UPGRADE_URL,
 		);
 
@@ -231,9 +241,22 @@ final class PlanLimits {
 		return $out;
 	}
 
-	/** Free snapshot cap enforced by the admin snapshot action. */
-	public static function free_snapshot_cap(): int {
-		return class_exists( '\\Bridgistic\\Admin\\Actions' ) ? (int) \Bridgistic\Admin\Actions::SNAPSHOT_LIMIT : 50;
+	/** WordPress audit history available for the verified plan. */
+	public static function audit_days(): int {
+		return self::is_pro() ? 90 : 30;
+	}
+
+	/** Stored manual snapshots per connected installation. Zero denotes no cap. */
+	public static function manual_snapshot_cap(): int {
+		if ( ! self::is_pro() ) {
+			return self::FREE_MANUAL_SNAPSHOTS;
+		}
+		$entitlements = LicenseLink::status()['entitlements'];
+		if ( true !== ( $entitlements['bridgistic.appsumo_meter'] ?? false ) ) {
+			return 0; // Preserve the existing subscription and historical license policy.
+		}
+		$limit = $entitlements['bridgistic.manual_snapshots'] ?? null;
+		return in_array( $limit, array( 50, 100, 200 ), true ) ? $limit : 50;
 	}
 
 	/** @param callable $fn Counter. */

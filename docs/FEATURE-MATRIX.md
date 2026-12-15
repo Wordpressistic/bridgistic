@@ -6,9 +6,9 @@ This matrix distinguishes the WordPress plugin's license gates from features in 
 |---|---|---|
 | Local MCP bridge, scopes, signed requests and approvals | Included | Included |
 | WooCommerce tools and manual playbooks | Included, according to key scopes | Same |
-| Signed AI-request allowance | 5,000 per site per UTC calendar month, from plugin 1.5.11 | No monthly cap |
+| Signed AI-request allowance | 1,000 per site per UTC calendar month | No monthly cap on subscription Pro. AppSumo uses the purchased license allowance. |
 | Active WordPress playbook schedules | Up to 3 | Unlimited |
-| Snapshots and restore | Included; up to 50 manual snapshots | Free cap lifted |
+| Snapshots and restore | Up to 20 manual snapshots | Unlimited on subscription Pro. AppSumo includes 50, 100 or 200 per connected WordPress site. |
 | Audit history | 90-day on-screen log | Same history, plus export |
 | Skills | Public catalog | Public catalog plus Pro collection |
 | Remote MCP connector | [Free public beta](CLOUD_CONNECTOR.md) | Same beta relay; no independent review claimed |

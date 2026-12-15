@@ -22,9 +22,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <section class="bridgistic-card bridgistic-snapshot-bar bridgistic-fade-in">
 	<div>
-		/* translators: 1: snapshots in use, 2: snapshot cap */
-		<strong><?php /* translators: %d: snapshot cap */ echo esc_html( sprintf( __( '%1$d of %2$d snapshots used', 'bridgistic' ), (int) $data['count'], (int) $data['limit'] ) ); ?></strong>
-		<p class="bridgistic-help"><?php echo esc_html( sprintf( __( 'The free version keeps up to %d snapshots. Delete old ones to make room.', 'bridgistic' ), (int) $data['limit'] ) ); ?></p>
+		<?php if ( null === $data['count'] ) : ?>
+			<strong><?php esc_html_e( 'Snapshot allowance unavailable', 'bridgistic' ); ?></strong>
+		<?php elseif ( (int) $data['limit'] > 0 ) : ?>
+			<strong><?php /* translators: 1: used manual snapshots, 2: plan cap. */ echo esc_html( sprintf( __( '%1$d of %2$d manual snapshots used', 'bridgistic' ), (int) $data['count'], (int) $data['limit'] ) ); ?></strong>
+		<?php else : ?>
+			<strong><?php /* translators: %d: used manual snapshots. */ echo esc_html( sprintf( __( '%d manual snapshots stored', 'bridgistic' ), (int) $data['count'] ) ); ?></strong>
+		<?php endif; ?>
+		<p class="bridgistic-help"><?php esc_html_e( 'Automatic safety snapshots use a separate count. Delete an older manual snapshot to free a slot.', 'bridgistic' ); ?></p>
 	</div>
 	<button type="button" class="bridgistic-button is-primary" id="bridgistic-create-snapshot">
 		<?php echo Page::icon( 'camera', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
