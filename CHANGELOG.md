@@ -13,6 +13,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/) Â· Versioning: [SemVer
 
 - Point the Claude Desktop download to the release that contains the extension.
 
+## [1.6.1] — 2026-12-15
+
+### Changed
+
+- Enforce the Free WordPress allowance of 1,000 signed requests per site each UTC month, 30-day audit retention and 20 manual snapshots.
+- Align AppSumo WordPress entitlements with a shared monthly license allowance and 50 / 100 / 200 manual snapshots per site for Solo / Studio / Agency.
+- Use the public Dashboard origin for customer license activation and usage checks; keep the owner Console origin internal.
+- Direct product support, license and refund questions to support@bridgistic.app.
+
 ## [1.6.0]
 
 ### Fixed

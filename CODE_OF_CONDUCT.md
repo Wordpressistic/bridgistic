@@ -27,7 +27,7 @@ This Code of Conduct applies in all project spaces, including issues, pull reque
 
 ## Enforcement
 
-Report abusive, harassing or otherwise unacceptable behaviour to the maintainers at **hello@insightistic.com**. Every complaint will be reviewed and investigated promptly and fairly, and the privacy of the reporter will be respected.
+Report abusive, harassing or otherwise unacceptable behaviour to the maintainers at **support@bridgistic.app**. Every complaint will be reviewed and investigated promptly and fairly, and the privacy of the reporter will be respected.
 
 Maintainers may remove, edit or reject comments, commits, code, issues and other contributions that don't follow this Code of Conduct. They may also temporarily or permanently ban any contributor for behaviour they judge inappropriate, threatening, offensive or harmful.
 

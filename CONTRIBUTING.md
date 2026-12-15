@@ -6,7 +6,7 @@ Thanks for helping improve Bridgistic. This repository holds the free WordPress 
 
 - **Security issues:** don't open an issue or pull request. Follow [SECURITY.md](SECURITY.md).
 - **Bugs and feature ideas:** open an [issue](https://github.com/Wordpressistic/bridgistic/issues/new/choose) using one of the templates. For larger changes, please agree on the approach in an issue before you write code.
-- **Questions about a purchase or license:** email support@wpistic.com. GitHub issues aren't the right place for billing questions.
+- **Questions about a purchase or license:** email support@bridgistic.app. GitHub issues aren't the right place for billing questions.
 
 ## Development setup
 
