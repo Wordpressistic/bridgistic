@@ -63,7 +63,8 @@ final class UsageController extends Controller {
 			'monthly_requests_remaining' => $snap['remaining'],
 			'resets_at'               => gmdate( 'c', (int) $snap['resets_at'] ),
 			'active_schedules_limit'  => $snap['is_pro'] ? null : (int) $snap['schedules_limit'],
-			'snapshots_limit'         => $snap['is_pro'] ? null : (int) $snap['snapshots_limit'],
+			'snapshots_limit'         => 0 === (int) $snap['snapshots_limit'] ? null : (int) $snap['snapshots_limit'],
+			'audit_days'              => (int) $snap['audit_days'],
 			'audit_export'            => (bool) $snap['audit_export'],
 		);
 		if ( ! $snap['is_pro'] ) {

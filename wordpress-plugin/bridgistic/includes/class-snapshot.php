@@ -39,6 +39,9 @@ final class Snapshot {
 	/** Max bytes captured for a file snapshot (2 MB). */
 	public const FILE_SIZE_CAP = 2097152;
 
+	/** Manual captures created by this version can be distinguished without altering old rows. */
+	private const MANUAL_ID_PREFIX = 'snap_m_';
+
 	private static function table(): string {
 		global $wpdb;
 		return $wpdb->prefix . 'bridgistic_snapshots';
@@ -77,17 +80,57 @@ final class Snapshot {
 	 * @param array<string,mixed> $target Target descriptor.
 	 * @return array{snapshot_id:string,type:string,byte_size:int}|\WP_Error
 	 */
+	public static function create_manual( string $type, array $target, string $label, string $key_id ) {
+		$limit = PlanLimits::manual_snapshot_cap();
+		if ( 0 === $limit ) {
+			return self::capture_and_store( $type, $target, $label, $key_id, true );
+		}
+		global $wpdb;
+		$lock = 'bridgistic:manual:' . substr( hash( 'sha256', DB_NAME . ':' . self::table() ), 0, 40 );
+		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 3)', $lock ) ) ) {
+			return new \WP_Error( 'bridgistic_snapshot_busy', __( 'Another snapshot is being created. Try again shortly.', 'bridgistic' ), array( 'status' => 503 ) );
+		}
+		try {
+			$used = self::manual_count();
+			if ( null === $used ) {
+				return new \WP_Error( 'bridgistic_snapshot_unavailable', __( 'The snapshot allowance could not be checked.', 'bridgistic' ), array( 'status' => 503 ) );
+			}
+			if ( $used >= $limit ) {
+				return new \WP_Error( 'bridgistic_manual_snapshot_limit', sprintf(
+					/* translators: %d: number of retained manual snapshots. */
+					__( 'This site already has %d manual snapshots. Delete a manual snapshot before creating another.', 'bridgistic' ), $limit
+				), array( 'status' => 409, 'limit' => $limit ) );
+			}
+			return self::capture_and_store( $type, $target, $label, $key_id, true );
+		} finally {
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+		}
+	}
+
+	public static function manual_count(): ?int {
+		global $wpdb;
+		$count = $wpdb->get_var( $wpdb->prepare(
+			'SELECT COUNT(*) FROM ' . self::table() . ' WHERE SUBSTR(snapshot_id, 1, 7) = %s',
+			self::MANUAL_ID_PREFIX
+		) );
+		return null === $count ? null : (int) $count;
+	}
+
 	public static function create( string $type, array $target, string $label = '', string $key_id = '' ) {
+		return self::capture_and_store( $type, $target, $label, $key_id, false );
+	}
+
+	private static function capture_and_store( string $type, array $target, string $label, string $key_id, bool $manual ) {
 		$payload = self::capture( $type, $target );
 		if ( is_wp_error( $payload ) ) {
 			return $payload;
 		}
 
 		$encoded = self::encode( $payload );
-		$id      = 'snap_' . bin2hex( random_bytes( 10 ) );
+		$id      = ( $manual ? self::MANUAL_ID_PREFIX : 'snap_' ) . bin2hex( random_bytes( 10 ) );
 
 		global $wpdb;
-		$wpdb->insert( // phpcs:ignore WordPress.DB
+		$inserted = $wpdb->insert( // phpcs:ignore WordPress.DB
 			self::table(),
 			array(
 				'snapshot_id' => $id,
@@ -101,6 +144,10 @@ final class Snapshot {
 			),
 			array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s' )
 		);
+
+		if ( false === $inserted ) {
+			return new \WP_Error( 'bridgistic_snapshot_storage', __( 'The snapshot could not be saved.', 'bridgistic' ), array( 'status' => 503 ) );
+		}
 
 		return array(
 			'snapshot_id' => $id,

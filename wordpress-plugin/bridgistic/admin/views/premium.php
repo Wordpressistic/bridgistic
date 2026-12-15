@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <header class="bridgistic-page-head bridgistic-fade-in">
 	<h1><?php esc_html_e( 'Premium Features', 'bridgistic' ); ?></h1>
-	<p><?php esc_html_e( 'The free version is the complete local bridge: connect any AI, keys, scopes, approvals, logs, snapshots, playbooks and limited scheduling, with 5,000 AI requests per month. A live Bridgistic Pro monthly license ($12/month) removes the monthly cap and opens unlimited schedules, snapshots past 50 and audit export on this site.', 'bridgistic' ); ?></p>
+	<p><?php esc_html_e( 'The free version is the complete local bridge: connect any AI, keys, scopes, approvals, logs, snapshots, playbooks and limited scheduling, with 1,000 AI requests per site each month. Bridgistic Pro Monthly ($12/month) removes the monthly cap and opens unlimited schedules, advanced snapshots and audit export on this site.', 'bridgistic' ); ?></p>
 </header>
 
 <?php if ( 'activated' === $data['notice'] ) : ?>
@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<p class="bridgistic-help"><?php /* translators: 1: customer dashboard URL, 2: masked account email */ printf( esc_html__( 'Marketplace membership: sign in to %1$s with %2$s — the Pro skills collection unlocks there.', 'bridgistic' ), '<a href="https://dashboard.bridgistic.app/sign-in" target="_blank" rel="noopener noreferrer">dashboard.bridgistic.app</a>', '<strong>' . esc_html( (string) $bridgistic_license['member'] ) . '</strong>' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 		<?php endif; ?>
 	<?php else : ?>
-		<p class="bridgistic-help"><?php esc_html_e( 'Paste your Bridgistic license key (BRG-…, from your purchase email or the Bridgistic console) to unlock unlimited scheduled playbooks, advanced snapshots and audit export on this site.', 'bridgistic' ); ?></p>
+		<p class="bridgistic-help"><?php esc_html_e( 'Paste your Bridgistic license key (BRG-…, from your purchase email or the Bridgistic dashboard) to unlock unlimited scheduled playbooks, advanced snapshots and audit export on this site.', 'bridgistic' ); ?></p>
 	<?php endif; ?>
 
 	<form method="post" action="<?php echo esc_url( (string) $data['action_url'] ); ?>" class="bridgistic-form">

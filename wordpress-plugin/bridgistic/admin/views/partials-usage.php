@@ -88,9 +88,9 @@ $bridgistic_unl   = __( 'Unlimited', 'bridgistic' );
 		<tbody>
 			<tr><td><?php esc_html_e( 'AI requests per month', 'bridgistic' ); ?></td><td><?php echo esc_html( number_format_i18n( PlanLimits::free_monthly_requests() ) ); ?></td><td><?php echo esc_html( $bridgistic_unl ); ?></td><td><?php echo esc_html( number_format_i18n( $bridgistic_used ) ); ?></td></tr>
 			<tr><td><?php esc_html_e( 'Active scheduled playbooks', 'bridgistic' ); ?></td><td>3</td><td><?php echo esc_html( $bridgistic_unl ); ?></td><td><?php echo esc_html( (string) (int) ( $bridgistic_u['schedules_active'] ?? 0 ) ); ?></td></tr>
-			<tr><td><?php esc_html_e( 'Manual snapshots kept', 'bridgistic' ); ?></td><td><?php echo esc_html( (string) PlanLimits::free_snapshot_cap() ); ?></td><td><?php esc_html_e( 'No cap', 'bridgistic' ); ?></td><td>—</td></tr>
+			<tr><td><?php esc_html_e( 'Manual snapshots kept', 'bridgistic' ); ?></td><td><?php echo esc_html( (string) PlanLimits::FREE_MANUAL_SNAPSHOTS ); ?></td><td><?php echo esc_html( $bridgistic_pro && (int) $bridgistic_u['snapshots_limit'] > 0 ? number_format_i18n( $bridgistic_u['snapshots_limit'] ) : __( 'Varies by paid plan', 'bridgistic' ) ); ?></td><td>—</td></tr>
 			<tr><td><?php esc_html_e( 'Audit log export (JSON, latest 1,000 entries)', 'bridgistic' ); ?></td><td><?php esc_html_e( 'No', 'bridgistic' ); ?></td><td><?php esc_html_e( 'Yes', 'bridgistic' ); ?></td><td><?php echo esc_html( $bridgistic_pro ? __( 'Yes', 'bridgistic' ) : __( 'No', 'bridgistic' ) ); ?></td></tr>
-			<tr><td><?php esc_html_e( 'On-screen audit history', 'bridgistic' ); ?></td><td><?php esc_html_e( '90 days', 'bridgistic' ); ?></td><td><?php esc_html_e( '90 days', 'bridgistic' ); ?></td><td>—</td></tr>
+			<tr><td><?php esc_html_e( 'On-screen audit history', 'bridgistic' ); ?></td><td><?php esc_html_e( '30 days', 'bridgistic' ); ?></td><td><?php esc_html_e( '90 days', 'bridgistic' ); ?></td><td>—</td></tr>
 		</tbody>
 	</table>
 </section>

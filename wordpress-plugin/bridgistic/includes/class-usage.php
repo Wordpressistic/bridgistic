@@ -43,7 +43,7 @@ final class Usage {
 	 */
 	public static function tiers(): array {
 		return array(
-			'free'      => array( 'rate' => 30,   'quota' => 5000,    'label' => 'Free' ),
+			'free'      => array( 'rate' => 30,   'quota' => 1000,    'label' => 'Free' ),
 			'starter'   => array( 'rate' => 120,  'quota' => 50000,   'label' => 'Starter' ),
 			'pro'       => array( 'rate' => 300,  'quota' => 250000,  'label' => 'Pro' ),
 			'agency'    => array( 'rate' => 600,  'quota' => 1000000, 'label' => 'Agency' ),
@@ -97,6 +97,28 @@ final class Usage {
 			)
 		);
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT count FROM {$table} WHERE key_id = %s AND bucket = %s AND metric = %s", $key_id, $bucket, $metric ) ); // phpcs:ignore WordPress.DB
+	}
+
+	/** True when a slot is spent, false at the cap, null on a storage failure. */
+	public static function try_site_request( string $key_id, string $bucket, int $limit ): ?bool {
+		global $wpdb;
+		$table = self::table();
+		$now   = current_time( 'mysql', true );
+		$seed  = $wpdb->query( $wpdb->prepare(
+			"INSERT INTO {$table} (key_id, bucket, metric, count, updated_at)
+			 VALUES (%s, %s, 'req', 0, %s)
+			 ON DUPLICATE KEY UPDATE count = count + VALUES(count), updated_at = VALUES(updated_at)",
+			$key_id, $bucket, $now
+		) );
+		if ( false === $seed ) {
+			return null;
+		}
+		$changed = $wpdb->query( $wpdb->prepare(
+			"UPDATE {$table} SET count = count + 1, updated_at = %s
+			 WHERE key_id = %s AND bucket = %s AND metric = 'req' AND count < %d",
+			$now, $key_id, $bucket, $limit
+		) );
+		return false === $changed ? null : 1 === $changed;
 	}
 
 	public static function get( string $key_id, string $bucket, string $metric = 'req' ): int {

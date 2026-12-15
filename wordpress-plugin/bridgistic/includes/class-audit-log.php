@@ -32,6 +32,11 @@ final class AuditLog {
 	/** Retention in days. */
 	private const RETENTION_DAYS = 90;
 
+	private static function cutoff(): string {
+		$days = class_exists( PlanLimits::class ) ? PlanLimits::audit_days() : self::RETENTION_DAYS;
+		return gmdate( 'Y-m-d H:i:s', time() - ( $days * DAY_IN_SECONDS ) );
+	}
+
 	private static function table(): string {
 		global $wpdb;
 		return $wpdb->prefix . 'bridgistic_audit';
@@ -92,7 +97,7 @@ final class AuditLog {
 		global $wpdb;
 		$limit = max( 1, min( 1000, $limit ) );
 		$rows  = $wpdb->get_results( // phpcs:ignore WordPress.DB
-			$wpdb->prepare( 'SELECT * FROM ' . self::table() . ' ORDER BY id DESC LIMIT %d', $limit ),
+			$wpdb->prepare( 'SELECT * FROM ' . self::table() . ' WHERE created_at >= %s ORDER BY id DESC LIMIT %d', self::cutoff(), $limit ),
 			ARRAY_A
 		);
 		return is_array( $rows ) ? $rows : array();
@@ -133,7 +138,7 @@ final class AuditLog {
 		}
 
 		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB -- custom table, fixed WHERE fragments, limit prepared.
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE {$where} ORDER BY id DESC LIMIT %d", $limit ),
+			$wpdb->prepare( "SELECT * FROM {$table} WHERE {$where} AND created_at >= %s ORDER BY id DESC LIMIT %d", self::cutoff(), $limit ),
 			ARRAY_A
 		);
 		return is_array( $rows ) ? $rows : array();
@@ -142,7 +147,7 @@ final class AuditLog {
 	/** Total number of audit rows (dashboard stat). */
 	public static function count(): int {
 		global $wpdb;
-		return (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . self::table() ); // phpcs:ignore WordPress.DB
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table() . ' WHERE created_at >= %s', self::cutoff() ) ); // phpcs:ignore WordPress.DB
 	}
 
 	/** Most recent entry, or null (dashboard "last MCP request"). */
@@ -153,7 +158,7 @@ final class AuditLog {
 
 	public static function prune(): void {
 		global $wpdb;
-		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( self::RETENTION_DAYS * DAY_IN_SECONDS ) );
+		$cutoff = self::cutoff();
 		$wpdb->query( // phpcs:ignore WordPress.DB
 			$wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE created_at < %s', $cutoff )
 		);

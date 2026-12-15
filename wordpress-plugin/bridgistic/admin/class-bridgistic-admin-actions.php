@@ -35,7 +35,6 @@ final class Actions {
 	private const AJAX_NONCE = 'bridgistic_admin';
 
 	/** Free-version cap on stored snapshots (manual creation is blocked above it). */
-	public const SNAPSHOT_LIMIT = 50;
 
 	/** Transient key template for the include-secret export window. */
 	private const FRESH_SECRET_TRANSIENT = 'bridgistic_new_key_';
@@ -578,16 +577,7 @@ final class Actions {
 		$this->guard_ajax();
 		global $wpdb;
 
-		if ( ! \Bridgistic\License::gate( 'snapshots_advanced' )
-			&& count( Snapshot::list_recent( self::SNAPSHOT_LIMIT + 1 ) ) >= self::SNAPSHOT_LIMIT ) {
-			wp_send_json_error(
-				/* translators: %d: free snapshot cap. */
-				array( 'message' => sprintf( __( 'The free version keeps up to %d snapshots. Advanced snapshot history belongs to Bridgistic SaaS; delete old snapshots to create new ones.', 'bridgistic' ), self::SNAPSHOT_LIMIT ) ),
-				400
-			);
-		}
-
-		$res = Snapshot::create(
+		$res = Snapshot::create_manual(
 			'tables',
 			array( 'tables' => array( $wpdb->posts, $wpdb->postmeta ) ),
 			__( 'Manual snapshot (posts + postmeta)', 'bridgistic' ),
@@ -595,7 +585,7 @@ final class Actions {
 		);
 
 		if ( is_wp_error( $res ) ) {
-			wp_send_json_error( array( 'message' => $res->get_error_message() ), 400 );
+			wp_send_json_error( array( 'message' => $res->get_error_message() ), (int) ( $res->get_error_data()['status'] ?? 400 ) );
 		}
 
 		AuditLog::record( 'admin-ui', 'snapshot.create', 'ok', array( 'type' => 'tables' ), 'Manual snapshot from wp-admin' );

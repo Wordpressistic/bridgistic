@@ -75,7 +75,7 @@ final class SnapshotController extends Controller {
 		$target = (array) ( $request->get_param( 'target' ) ?? array() );
 		$label  = (string) ( $request->get_param( 'label' ) ?? '' );
 
-		$res = Snapshot::create( $type, $target, $label, $this->key_id( $request ) );
+		$res = Snapshot::create_manual( $type, $target, $label, $this->key_id( $request ) );
 		if ( is_wp_error( $res ) ) {
 			return $res;
 		}
