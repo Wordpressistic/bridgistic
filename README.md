@@ -43,7 +43,7 @@ All of the following is in the free, GPL-licensed plugin and MCP server.
 - **HMAC-SHA256 request signing.** The signature covers the method, path, timestamp, nonce and body hash. Reused nonces and stale timestamps are rejected. Control parameters are accepted only inside the signed body.
 - **Guard for risky actions.** Destructive operations can be dry-run first and can wait in **Bridgistic → Approvals** until a person allows them. An approval for PHP execution is bound to the hash of the exact code.
 - **Snapshots and rollback.** Bridgistic captures the target before a destructive write. You can restore it from WP Admin or through MCP.
-- **Audit log.** Every request is recorded with its key, action, status, source IP and time, and secrets never appear in the log (90-day retention).
+- **Audit log.** Every request is recorded with its key, action, status, source IP and time, and secrets never appear in the log. Free keeps 30 days; an active license keeps 90 days.
 - **54 MCP tools** covering posts, media, users, plugins, allow-listed options, files, the database, WooCommerce (products, orders, customers, inventory, sales summary), per-site memory, playbooks, schedules, snapshots, approvals and usage.
 - **Contained developer tools.** Database, filesystem and PHP execution need Developer Mode scopes. Write SQL is classified before it runs, and executable PHP can only be written to one sandbox directory where direct web execution is blocked.
 - **Playbooks and schedules.** Save reusable routines, run them on demand, or schedule them through WP-Cron (up to 3 active schedules in the free plugin).
@@ -127,8 +127,8 @@ The open-source plugin includes the core bridge and its safety controls. New Bri
 | Local MCP tools, scopes, approvals, snapshots and audit history | Included | Included |
 | Signed AI requests | 1,000 per site per UTC month | Subscription Pro has no monthly cap. AppSumo uses the purchased license allowance. |
 | Active WordPress playbook schedules | Up to 3 | Unlimited with an active license |
-| Manual snapshots | Up to 50 | Free cap lifted with an active license |
-| Audit log | 90-day on-screen history | Same history, plus export with an active license |
+| Manual snapshots | Up to 20 per site; automatic safety snapshots are separate | Subscription Pro removes the manual snapshot cap; AppSumo allows 50 / 100 / 200 per WordPress installation by tier |
+| Audit log | 30-day on-screen history; no export | 90-day on-screen history and export with an active license |
 | Skills directory | Public catalog | Public catalog plus licensed Pro collection |
 
 Agency dashboard, team permissions, white-label, and Cloud Agent credits are not part of the current offer. A hosted dashboard sign-in, public demo, or listing does not by itself verify a paid entitlement. See the [feature guide](https://bridgistic.app/features), [terms](https://bridgistic.app/terms), [refund policy](https://bridgistic.app/refund-policy), and [purchase guide](https://bridgistic.app/how-purchases-work).
@@ -183,13 +183,12 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## Security
 
-Please don't report vulnerabilities in public issues. Email **hello@insightistic.com**, or use GitHub's private vulnerability reporting. See [SECURITY.md](SECURITY.md).
+Please don't report vulnerabilities in public issues. Use GitHub's private vulnerability reporting. See [SECURITY.md](SECURITY.md).
 
 ## Support
 
 - Questions and bugs: [GitHub issues](https://github.com/Wordpressistic/bridgistic/issues)
-- Purchases, licenses and refunds: support@wpistic.com (see [How purchases work](https://bridgistic.app/how-purchases-work))
-- General enquiries: hello@insightistic.com
+- Purchases, licenses, refunds and product support: [support@bridgistic.app](mailto:support@bridgistic.app) (see [How purchases work](https://bridgistic.app/how-purchases-work))
 
 ## License
 

@@ -3,7 +3,7 @@
   "description": "Legacy in-repository Claude Code listing. For current Bridgistic releases use Wordpressistic/bridgistic-claude-marketplace.",
   "owner": {
     "name": "WordPressistic",
-    "email": "support@wordpressistic.com"
+    "email": "support@bridgistic.app"
   },
   "plugins": [
     {

@@ -2,7 +2,7 @@
 Contributors: shuvoskr
 Tags: mcp, ai, claude, chatgpt, automation
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.6.1
 License: GPL-2.0-or-later
@@ -16,7 +16,7 @@ Bridgistic is the WordPress side of an MCP (Model Context Protocol) bridge. It l
 
 Every request is HMAC-signed and tied to a least-privilege key. Destructive actions can be previewed (dry-run), held for human approval, and are snapshotted first so any change is one call away from a rollback. Usage is metered per key, and playbooks can run unattended on a schedule.
 
-**Free, with every security feature included.** The plugin is the complete secure bridge, and no bridge or security feature is ever gated on a license. Bridgistic Pro (https://bridgistic.app) adds a WPistic license and the hosted Bridgistic dashboard at dashboard.bridgistic.app. A live license on the site opens unlimited schedules, snapshots past 50 and audit export. The skills marketplace, agency dashboard, team permissions and white-label remain planned and are not part of this release.
+**Free, with every security feature included.** The plugin is the complete secure bridge, and no bridge or security feature is ever gated on a license. Bridgistic Pro (https://bridgistic.app) adds a WPistic license and the hosted Bridgistic dashboard at dashboard.bridgistic.app. Direct Pro subscriptions remove the monthly request and manual-snapshot caps, allow unlimited schedules, and include 90-day audit history and export. AppSumo WordPress entitlements are tiered: Solo includes 5,000 requests per month and 50 manual snapshots per site; Studio includes 10,000 requests shared across three sites and 100 manual snapshots per site; Agency includes unlimited monthly requests across ten sites and 200 manual snapshots per site. The skills marketplace, agency dashboard, team permissions and white-label remain planned and are not part of this release.
 
 = What you get =
 
@@ -24,7 +24,7 @@ Every request is HMAC-signed and tied to a least-privilege key. Destructive acti
 * 54 MCP tools: posts, media, users, options (allowlisted), plugins, files, database, WooCommerce, memory, playbooks, schedules, snapshots and approvals.
 * Dry-run + human approval queue for destructive operations.
 * Automatic snapshot before every destructive write, with one-call rollback.
-* Full audit log of every request.
+* Audit history of every request, with plan-based retention.
 * Per-key rate limiting and usage metering, with a Plan & usage panel under Bridgistic â†’ Settings.
 * Per-site memory and reusable, parameterised playbooks.
 * Scheduled playbooks that run unattended via cron (up to 3 active schedules without a live license; unlimited with one).

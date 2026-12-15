@@ -7,7 +7,7 @@ our highest-priority work. Bridgistic is maintained by WordPressistic LLC.
 
 | Component | Supported |
 |---|---|
-| WordPress plugin `bridgistic` | latest release (1.5.x) |
+| WordPress plugin `bridgistic` | latest release (1.6.x) |
 | npm `bridgistic-mcp-server` | latest release (1.5.x) |
 | Hosted relay `mcp.bridgistic.app` | public beta, best effort |
 
@@ -18,9 +18,9 @@ Older versions do not receive fixes; please upgrade first and re-test.
 **Please do not open a public issue, pull request or discussion for a
 security problem.**
 
-- Email **hello@insightistic.com** with the subject `SECURITY: <short summary>`.
-- Or, where enabled, use GitHub's **Report a vulnerability** button on the
-  repository's *Security* tab (private vulnerability reporting).
+- Use GitHub's **Report a vulnerability** button on the repository's *Security*
+  tab (private vulnerability reporting). Do not send vulnerability details to
+  the general support inbox.
 
 Include the affected component and version, reproduction steps or a proof of
 concept, the impact you believe it has, and whether you want credit.
