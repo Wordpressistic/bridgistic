@@ -167,7 +167,7 @@ tests/                         Test suites
 .github/workflows/release.yml  Tag a vX.Y.Z to build and publish the plugin zip
 ```
 
-The marketing site (bridgistic.app), the hosted console (admin and marketplace), the MCP server build and the cloud relay live in the app repository, [Shubochandrosarker/bridgistic](https://github.com/Shubochandrosarker/bridgistic). Official Claude marketplace listings are published from [Wordpressistic/bridgistic-claude-marketplace](https://github.com/Wordpressistic/bridgistic-claude-marketplace).
+The local stdio MCP server source and release workflow live in this canonical repository under `mcp-server/`. The marketing site (bridgistic.app), hosted console and cloud relay live in the separate app repository, [Shubochandrosarker/bridgistic](https://github.com/Shubochandrosarker/bridgistic). Official Claude marketplace listings are published from [Wordpressistic/bridgistic-claude-marketplace](https://github.com/Wordpressistic/bridgistic-claude-marketplace).
 
 ## Development
 
