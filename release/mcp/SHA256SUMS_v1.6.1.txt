@@ -1,0 +1,1 @@
+722ad94d9030761d28a8c5ea4ddd56da9d458b53f831bc9671cf59d3dc5ac5b2  bridgistic-mcp-server-1.6.1.tgz

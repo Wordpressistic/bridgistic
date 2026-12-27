@@ -13,6 +13,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) Â· Versioning: [SemVer
 
 - Point the Claude Desktop download to the release that contains the extension.
 
+## MCP server 1.6.1 — 2026-12-27
+
+- Publish the standalone npm package, runtime handshake and MCP Registry manifest at 1.6.1.
+- Restore the local MCP source to the canonical repository and refresh its lockfile.
+- Update the MCP SDK to 1.32.3 and Zod to 4.6.7; the dependency audit reports zero vulnerabilities.
+
 ## [1.6.1] — 2026-12-15
 
 ### Changed
